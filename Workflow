@@ -1,0 +1,243 @@
+⭐ 1. Project Goal
+
+Build a Personal Expense Tracker with:
+
+Create expenses
+
+List expenses
+
+Delete expenses
+
+Store in PostgreSQL database
+
+Backend API with FastAPI
+
+Frontend UI using Vue.js
+
+⭐ 2. Technologies Used
+Backend
+
+Python
+
+FastAPI
+
+SQLAlchemy
+
+Pydantic
+
+psycopg2 (Postgres connector)
+
+Frontend
+
+Vue 3
+
+Axios
+
+Database
+
+PostgreSQL
+
+⭐ 3. Project Folder Structure
+expense-tracker/
+│
+├── backend/
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── crud.py
+│   ├── routers/
+│   │     └── transactions.py
+│
+└── frontend/
+    ├── src/
+    │   ├── App.vue
+    │   ├── main.js
+    │   ├── components/
+    │       ├── AddTransaction.vue
+    │       └── TransactionList.vue
+
+⭐ 4. Backend Workflow (FastAPI)
+1. Start Virtual Environment
+
+To isolate Python packages.
+
+2. Install Required Libraries
+
+FastAPI, SQLAlchemy, Pydantic, Uvicorn, psycopg2.
+
+3. Connect to PostgreSQL using SQLAlchemy (database.py)
+
+DATABASE_URL contains the connection string.
+
+SQLAlchemy engine connects to DB.
+
+SessionLocal manages DB sessions.
+
+4. Define Database Table (models.py)
+
+A Transaction table with:
+
+Column	Type
+id	Integer (PK)
+title	String
+amount	Float
+category	String
+date	Date
+5. Create Pydantic schemas (schemas.py)
+
+Validate incoming data
+
+Convert SQLAlchemy objects → JSON objects
+
+6. Create CRUD operations (crud.py)
+
+create_transaction()
+
+get_transactions()
+
+delete_transaction()
+
+7. Create API routes (transactions.py)
+
+Endpoints:
+
+Method	URL	Description
+POST	/transactions/	Create a transaction
+GET	/transactions/	List all transactions
+DELETE	/transactions/{id}	Delete a transaction
+8. Add Routes to main app (main.py)
+
+Include router
+
+Create tables
+
+Enable CORS
+
+Start FastAPI server
+
+⭐ 5. Frontend Workflow (Vue.js)
+1. Create Vue Project
+
+Command:
+
+npm create vue@latest
+
+2. Install Axios
+
+Used to call backend API.
+
+3. Create main.js
+
+Mount the Vue app.
+
+4. Create App.vue
+
+Main component that loads:
+
+AddTransaction
+
+TransactionList
+
+And fetches API data.
+
+5. AddTransaction.vue
+
+A form with:
+
+title
+
+amount
+
+category
+
+date
+
+When user clicks Add, send POST request to backend.
+
+6. TransactionList.vue
+
+Fetch all transactions
+
+Display in a table
+
+Delete button → sends DELETE request
+
+⭐ 6. How Frontend & Backend Communicate
+Using Axios
+
+Example:
+
+axios.get("http://localhost:8000/transactions/")
+
+CORS Must Be Enabled
+
+Otherwise the browser blocks the request.
+
+We added:
+
+origins = ["http://localhost:5173"]
+app.add_middleware(CORSMiddleware, allow_origins=origins, ...)
+
+⭐ 7. Database Workflow
+
+FastAPI connects to PostgreSQL.
+
+When server starts → SQLAlchemy creates the table.
+
+CRUD operations interact with the DB:
+
+CREATE → insert row
+
+GET → select all rows
+
+DELETE → remove row
+
+⭐ 8. User Workflow (UI Flow)
+Step 1 — User opens frontend
+
+UI shows list of expenses.
+
+Step 2 — User adds a transaction
+
+Form sends data to backend → backend inserts into PostgreSQL.
+
+Step 3 — User sees updated list
+
+Frontend fetches updated data automatically.
+
+Step 4 — User deletes an entry
+
+Deletes from DB → frontend refreshes list.
+
+⭐ 9. Git Workflow
+To add & push code:
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/Expense-tracker.git
+git push -u origin main
+
+⭐ 10. Commands Summary (Start → End)
+Backend
+mkdir backend
+python -m venv venv
+venv\Scripts\activate
+pip install fastapi uvicorn sqlalchemy psycopg2 pydantic
+uvicorn main:app --reload
+
+Frontend
+npm create vue@latest frontend
+cd frontend
+npm install axios
+npm run dev
+
+⭐ 11. Final Result
+
+You now have:
+
+✔ Full working backend
+✔ Database-connected API
+✔ Vue frontend with Axios
+✔ Fully functional CRUD expense tracker
